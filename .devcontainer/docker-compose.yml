@@ -1,0 +1,44 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/var/www/html:cached
+      - mysqld_sock:/run/mysqld
+    depends_on:
+      - db
+    command: apache2-foreground
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+      - mysqld_sock:/run/mysqld
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: ""
+    depends_on:
+      - db
+
+  gimp:
+    image: lscr.io/linuxserver/gimp:latest
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Warsaw
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ${HOST_WORKSPACE:-..}:/config/arkusze
+    shm_size: "1gb"
+
+volumes:
+  db_data:
+  mysqld_sock:

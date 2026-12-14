@@ -1,0 +1,43 @@
+{
+  "name": "INF.03 XAMPP",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "web",
+  "runServices": ["web", "db", "phpmyadmin"],
+  "workspaceFolder": "/var/www/html",
+  "remoteUser": "www-data",
+  "updateRemoteUserUID": true,
+  "remoteEnv": {
+    "HOST_WORKSPACE": "${localWorkspaceFolder}"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    }
+  },
+  "forwardPorts": [80, "phpmyadmin:80"],
+  "portsAttributes": {
+    "80": {
+      "label": "Strona (Apache + PHP)",
+      "onAutoForward": "openPreview"
+    },
+    "phpmyadmin:80": {
+      "label": "phpMyAdmin",
+      "onAutoForward": "silent"
+    },
+    "3000": {
+      "label": "GIMP",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [],
+      "settings": {
+        "chat.disableAIFeatures": true,
+        "github.copilot.enable": { "*": false },
+        "editor.inlineSuggest.enabled": false,
+        "extensions.ignoreRecommendations": true
+      }
+    }
+  }
+}
