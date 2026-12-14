@@ -3,8 +3,8 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "web",
   "runServices": ["web", "db", "phpmyadmin"],
-  "workspaceFolder": "/var/www/html",
-  "remoteUser": "www-data",
+  "workspaceFolder": "/workspaces/Egzaminy",
+  "remoteUser": "vscode",
   "updateRemoteUserUID": true,
   "remoteEnv": {
     "HOST_WORKSPACE": "${localWorkspaceFolder}"
