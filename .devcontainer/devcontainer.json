@@ -14,13 +14,13 @@
       "moby": false
     }
   },
-  "forwardPorts": [80, "phpmyadmin:80"],
+  "forwardPorts": [80, "phpmyadmin:8080"],
   "portsAttributes": {
     "80": {
       "label": "Strona (Apache + PHP)",
       "onAutoForward": "openPreview"
     },
-    "phpmyadmin:80": {
+    "phpmyadmin:8080": {
       "label": "phpMyAdmin",
       "onAutoForward": "silent"
     },
